@@ -65,6 +65,6 @@ function estimate(rows,year,s){
  }
  return {rows:result,caps,initial,reached,remaining:{garden:leftGarden,diy:leftDiy,global:leftGlobal}};
 }
-function total(rows){return rows.reduce((a,r)=>{a.n++;a.hours+=r.hours;for(const k of ['salary','material','charges','credit','gross','net','cesu','eligible','overCap','nonEligible'])a[k]+=r[k];if(r.payment!=='Réglé')a.unpaid+=r.salary+r.material;if(!r.paidDate)a.provisional++;if(!r.actual)a.estimated++;return a;},{n:0,hours:0,salary:0,material:0,charges:0,credit:0,gross:0,net:0,cesu:0,eligible:0,overCap:0,nonEligible:0,unpaid:0,provisional:0,estimated:0});}
+function total(rows){return rows.reduce((a,r)=>{a.n++;a.hours+=r.hours;for(const k of ['salary','material','charges','credit','gross','net','cesu','eligible','overCap','nonEligible'])a[k]+=r[k];if(r.cesu!=='Faite')a.cesuPending+=r.salary;if(r.materialStatus!=='Réglé')a.materialPending+=r.material;a.unpaid+= (r.cesu!=='Faite'?r.salary:0)+(r.materialStatus!=='Réglé'?r.material:0);if(r.cesu!=='Faite')a.provisional++;if(!r.actual)a.estimated++;return a;},{n:0,hours:0,salary:0,material:0,charges:0,credit:0,gross:0,net:0,cesu:0,eligible:0,overCap:0,nonEligible:0,unpaid:0,cesuPending:0,materialPending:0,provisional:0,estimated:0});}
 root.GestionModel={defaults,settingsFor,estimate,total,euros,fiscalDate,category,klass,healthAlloc};
 })(typeof module!=='undefined'?module.exports:window);
